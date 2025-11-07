@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Network Help Center</title>
+    <link rel="stylesheet" href="{% static 'css/loading.css' %}">
+</head>
+<body>
+
+    <div id="loading-screen" class="splash-screen">
+        <div class="ubuntu-logo-container">
+            
+            <svg class="ubuntu-logo" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="250" cy="250" r="100" fill="#E95420"/>
+            </svg>
+            <div class="loading-text">Loading Ubuntu Help...</div>
+        </div>
+    </div>
+
+    <div id="main-content" style="display: none;">
+        <header>
+            <h1>💡 Ubuntu Network Troubleshooting Platform</h1>
+            <p>Your solution for Network Manager challenges.</p>
+        </header>
+        <main>
+            <section class="intro">
+                <h2>Welcome!</h2>
+                <p>Find quick fixes, share solutions, and reduce your diagnostic time.</p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Set a duration (e.g., 2000 milliseconds = 2 seconds) for the splash screen
+        const loadTime = 2000;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.getElementById('loading-screen');
+            const mainContent = document.getElementById('main-content');
+
+            setTimeout(() => {
+                // 1. Hide the loading screen
+                loadingScreen.style.opacity = '0';
+                
+                // 2. Wait for the fade out (0.5s transition in CSS)
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    // 3. Show the main content
+                    mainContent.style.display = 'block';
+                    // Optional: Add a smooth fade-in for the content
+                    mainContent.style.opacity = '1'; 
+                }, 500); 
+
+            }, loadTime);
+        });
+    </script>
+
+</body>
+</html>
